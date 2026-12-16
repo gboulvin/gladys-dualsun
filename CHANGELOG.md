@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - DualSun cloud integration: one device per installation with electrical power, energy today, thermal power and water temperature sensors.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template demo code (weather station, plug, light, camera, motion sensor, switch) with its manifest entries and tests.
 
-[Unreleased]: https://github.com/gboulvin/gladys-dualsun/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-dualsun/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-dualsun/releases/tag/v1.1.0
