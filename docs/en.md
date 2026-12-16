@@ -1,6 +1,6 @@
 # DualSun
 
-Panneaux hybrides et onduleurs DualSun
+Monitor your DualSun hybrid solar panels (electricity and hot water) from the DualSun cloud.
 
 ## Installation
 
@@ -10,11 +10,19 @@ Panneaux hybrides et onduleurs DualSun
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab, enter the email and password of your DualSun account, then use **Test the connection**. The refresh interval defaults to 5 minutes (1 minute minimum). Transport: cloud only, no local access.
 
-## Usage
+## Devices
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Each installation of your account becomes a device in the **Discovery** tab, with four read-only sensors: electrical power (W), electrical energy today (kWh), thermal power (W) and water temperature (°C). A sensor the cloud does not report stays empty.
+
+## Scenes and dashboards
+
+**Trigger** _Installation connection changed_: fires when an installation goes online or offline (filter by installation and status; variables: installation name, new status). **Action** _Refresh DualSun data_: reads the cloud now (outputs: number of installations, total electrical power). **Widget** _Solar production_: live power and energy of the first installation, installations online, and a refresh button.
+
+## Limits
+
+DualSun publishes no documented public API: the cloud endpoints used by this integration are an assumption and may need adjusting (they live in `src/dualsun.js`). Your password is stored by Gladys and never logged.
 
 ## Help
 
