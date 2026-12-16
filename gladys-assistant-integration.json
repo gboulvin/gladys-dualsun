@@ -3,177 +3,251 @@
   "type": "device",
   "name": "DualSun",
   "description": {
-    "en": "Panneaux hybrides et onduleurs DualSun",
-    "fr": "Intégration DualSun pour Gladys Assistant.",
-    "de": "DualSun-Integration für Gladys Assistant.",
-    "es": "Integración de DualSun para Gladys Assistant."
+    "en": "Monitor your DualSun hybrid solar panels from the cloud",
+    "fr": "Suivez vos panneaux solaires hybrides DualSun via le cloud",
+    "de": "Überwachen Sie Ihre DualSun-Hybridmodule über die Cloud",
+    "es": "Supervise tus paneles híbridos DualSun desde la nube"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-dualsun:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-dualsun/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the email and password of your DualSun account. Your installations then appear in the Discovery tab.",
+        "fr": "Connectez-vous avec l'e-mail et le mot de passe de votre compte DualSun. Vos installations apparaissent ensuite dans l'onglet Découverte.",
+        "de": "Melden Sie sich mit E-Mail und Passwort Ihres DualSun-Kontos an. Ihre Anlagen erscheinen dann im Reiter Entdeckung.",
+        "es": "Inicie sesión con el correo y la contraseña de su cuenta DualSun. Sus instalaciones aparecerán en la pestaña Descubrimiento."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://dualsun.com",
+          "label": {
+            "en": "DualSun website",
+            "fr": "Site DualSun",
+            "de": "DualSun-Website",
+            "es": "Sitio de DualSun"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "email",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
+      "description": {
+        "en": "Email of your DualSun account.",
+        "fr": "E-mail de votre compte DualSun.",
+        "de": "E-Mail Ihres DualSun-Kontos.",
+        "es": "Correo de su cuenta DualSun."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "password",
+      "type": "secret",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      }
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
       "required": false,
       "default": 300,
       "min": 60,
-      "max": 3600
+      "max": 3600,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "site_status_changed",
+      "label": {
+        "en": "Installation connection changed",
+        "fr": "Connexion de l'installation modifiée",
+        "de": "Anlagenverbindung geändert",
+        "es": "Conexión de la instalación modificada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "An installation went online or offline in the DualSun cloud.",
+        "fr": "Une installation est passée en ligne ou hors ligne dans le cloud DualSun.",
+        "de": "Eine Anlage ist in der DualSun-Cloud online oder offline gegangen.",
+        "es": "Una instalación pasó a estar en línea o fuera de línea en la nube DualSun."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Installation",
+            "fr": "Installation",
+            "de": "Anlage",
+            "es": "Instalación"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "status",
+          "type": "select",
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "online",
+              "label": {
+                "en": "Online",
+                "fr": "En ligne",
+                "de": "Online",
+                "es": "En línea"
+              }
+            },
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Fuera de línea"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "site",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Installation name",
+            "fr": "Nom de l'installation",
+            "de": "Anlagenname",
+            "es": "Nombre de la instalación"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh DualSun data",
+        "fr": "Actualiser les données DualSun",
+        "de": "DualSun-Daten aktualisieren",
+        "es": "Actualizar datos de DualSun"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the DualSun cloud now instead of waiting for the next poll.",
+        "fr": "Lit le cloud DualSun maintenant sans attendre la prochaine interrogation.",
+        "de": "Liest die DualSun-Cloud sofort, ohne die nächste Abfrage abzuwarten.",
+        "es": "Lee la nube DualSun ahora sin esperar al siguiente sondeo."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "sites",
+          "type": "number",
+          "label": {
+            "en": "Installations",
+            "fr": "Installations",
+            "de": "Anlagen",
+            "es": "Instalaciones"
+          }
+        },
+        {
+          "key": "power_w",
+          "type": "number",
+          "label": {
+            "en": "Total electrical power (W)",
+            "fr": "Puissance électrique totale (W)",
+            "de": "Gesamte elektrische Leistung (W)",
+            "es": "Potencia eléctrica total (W)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "solar_status",
+      "label": {
+        "en": "Solar production",
+        "fr": "Production solaire",
+        "de": "Solarertrag",
+        "es": "Producción solar"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live power, energy produced today and connection of your installations.",
+        "fr": "Puissance en direct, énergie produite aujourd'hui et connexion des installations.",
+        "de": "Aktuelle Leistung, heutiger Ertrag und Verbindung Ihrer Anlagen.",
+        "es": "Potencia en directo, energía producida hoy y conexión de las instalaciones."
+      },
+      "icon": "sun",
+      "action_timeout_seconds": 30
     }
   ]
 }
